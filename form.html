@@ -1,0 +1,39 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+const supabase = supabase.createClient(
+  "https://YOUR_PROJECT.supabase.co",
+  "YOUR_ANON_KEY"
+);
+
+// AUTO ISI NAMA
+async function loadUser() {
+  const { data } = await supabase.auth.getUser();
+  document.querySelector("[name='namaGuru']").value = data.user.email;
+}
+loadUser();
+
+// SIMPAN DATA
+async function simpan() {
+  const namaGuru = document.querySelector("[name='namaGuru']").value;
+  const mataPelajaran = document.querySelector("[name='mataPelajaran']").value;
+  const kelas = document.querySelector("[name='kelas']").value;
+
+  const skor411a = document.querySelector("input[name='411a']:checked")?.value;
+
+  const { error } = await supabase.from("borang_pdp").insert([{
+    nama_guru: namaGuru,
+    mata_pelajaran: mataPelajaran,
+    kelas: kelas,
+    skor_411a: skor411a
+  }]);
+
+  if (error) {
+    alert("Gagal simpan");
+  } else {
+    alert("Berjaya simpan!");
+  }
+}
+</script>
+
+<button onclick="simpan()">Simpan</button>

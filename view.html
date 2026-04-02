@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rekod</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+
+<h2>Rekod Saya</h2>
+<div id="data"></div>
+
+<script>
+const supabase = supabase.createClient(
+  "https://YOUR_PROJECT.supabase.co",
+  "YOUR_ANON_KEY"
+);
+
+async function loadData() {
+  const { data: userData } = await supabase.auth.getUser();
+
+  const { data } = await supabase
+    .from("borang_pdp")
+    .select("*")
+    .eq("nama_guru", userData.user.email);
+
+  let html = "<table border='1'><tr><th>Subjek</th><th>Kelas</th></tr>";
+
+  data.forEach(row => {
+    html += `<tr>
+      <td>${row.mata_pelajaran}</td>
+      <td>${row.kelas}</td>
+    </tr>`;
+  });
+
+  html += "</table>";
+  document.getElementById("data").innerHTML = html;
+}
+
+loadData();
+</script>
+
+</body>
+</html>
